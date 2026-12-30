@@ -7,13 +7,13 @@ Fat (triglyceride) + 3 NaOH → 3 soap + glycerol
 ```
 pure NaOH (g) = oil (g) × SV / 1000 × (39.997 / 56.106) × (1 − superfat / 100)
 NaOH to weigh = pure NaOH / (purity / 100)
-water (g)     = NaOH to weigh × (100 − concentration) / concentration
+water (g)     = pure NaOH / (concentration / 100) − NaOH to weigh
 ```
 
 **Worked example.** 1000 g sunflower oil, SV 191, superfat 5%, NaOH 98%, lye 30%:
-1000 × 0.191 × 0.71288 = 136.16 g; × 0.95 = 129.35 g; ÷ 0.98 = **131.99 g NaOH**, with **307.98 g water**.
+1000 × 0.191 × 0.71288 = 136.16 g; × 0.95 = 129.35 g; ÷ 0.98 = **131.99 g NaOH**, with 129.35 ÷ 0.30 − 131.99 = **299.18 g water**.
 
-**Range.** Without a measured SV the calculator doses on the middle of the Codex range and shows the superfat at both ends. If the low end is below zero it warns of excess base.
+**Range.** Without a measured SV the calculator doses on the **lowest** value of the Codex range, so an oil inside the range never gets more base than it can take. It shows the superfat at both ends.
 
 **Acid value (AV)**: mg of KOH that neutralises the free fatty acids in 1 g of oil.
 

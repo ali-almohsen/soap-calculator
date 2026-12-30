@@ -54,9 +54,9 @@ header img{width:100%;height:auto;display:block}.bar{display:flex;justify-conten
     <div><button id="add" type="button" data-t="add"></button></div>
     <div class="set">
       <label><span data-t="base"></span><select id="base"><option value="NaOH">NaOH</option><option value="KOH">KOH</option></select></label>
-      <label><span data-t="purity"></span><input id="purity" type="number" inputmode="decimal" min="50" max="100" step="0.1"></label>
+      <label><span data-t="purity"></span><input id="purity" type="number" inputmode="decimal" min="80" max="100" step="0.1"></label>
       <label><span data-t="superfat"></span><input id="superfat" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
-      <label><span data-t="conc"></span><input id="lyeConcentration" type="number" inputmode="decimal" min="15" max="45" step="1"></label>
+      <label><span data-t="conc"></span><input id="lyeConcentration" type="number" inputmode="decimal" min="15" max="40" step="1"></label>
     </div>
     <p class="hint" data-t="setHint"></p>
   </div>
@@ -88,8 +88,8 @@ safeT:'قبل أن تبدأ',safe:'هيدروكسيد الصوديوم يسبب 
 oils:'الزيوت',svHint:'وزن الزيت بعد التصفية والتجفيف. إذا قست رقم التصبن لزيتك فاكتبه، فهو أدق من القيمة العامة.',oil:'نوع الزيت',mass:'الوزن (غرام)',sv:'رقم التصبن المقاس',opt:'اختياري',add:'أضف زيتاً آخر',del:'احذف هذا الزيت',
 base:'القاعدة',purity:'نقاوة القاعدة %',superfat:'زيت فائض %',conc:'تركيز محلول القاعدة %',setHint:'NaOH يعطي صابوناً صلباً وKOH يعطي صابوناً ليناً. النقاوة مكتوبة على العبوة. الزيت الفائض هو نسبة من الزيت تُترك بلا تفاعل حتى لا تبقى قاعدة حرة.',
 weigh:'اوزن من',water:'ماء',total:'وزن الخلطة',g:'غرام',range:'الزيت الفائض المتوقع',mean:'رقم التصبن المستخدم',
-w0:'خطر قاعدة زائدة: إذا كان زيتك في أدنى المدى فستبقى قاعدة حرة في الصابون. ارفع نسبة الزيت الفائض أو قِس رقم التصبن.',w1:'هامش الأمان ضيق. نقترح 5% أو أكثر للزيت المستعمل ما لم تقس رقم التصبن.',
-err:'أكمل الأرقام ضمن الحدود: الوزن أكبر من صفر، رقم التصبن 100 إلى 300، النقاوة 50 إلى 100، الزيت الفائض 0 إلى 30، التركيز 15 إلى 45.',first:'جرّب أولاً خلطة صغيرة، ولا تستخدم الصابون قبل فحصه.',
+w0:'لا يوجد هامش أمان: أي خطأ في الوزن أو اختلاف في الزيت يترك قاعدة حرة في الصابون. ارفع نسبة الزيت الفائض.',w1:'هامش الأمان ضيق. نقترح 5% أو أكثر للزيت المستعمل ما لم تقس رقم التصبن.',
+err:'أكمل الأرقام ضمن الحدود: الوزن أكبر من صفر، رقم التصبن 100 إلى 300، النقاوة 80 إلى 100، الزيت الفائض 0 إلى 30، التركيز 15 إلى 40.',first:'جرّب أولاً خلطة صغيرة، ولا تستخدم الصابون قبل فحصه.',
 labT:'قياسات المختبر',labP:'حموضة الزيت لا تُعرف من نوعه، لأنها ترتفع مع تكرار القلي. لذلك تُقاس بالمعايرة. الأرقام الظاهرة أمثلة، فاستبدلها بقراءاتك.',avT:'رقم الحموضة',svT:'رقم التصبن',
 sampleMass:'وزن العينة (غرام)',volumeA:'حجم القاعدة (مل)',blankA:'العينة الفارغة (مل)',normality:'العيارية (N)',blankS:'HCl للعينة الفارغة (مل)',volumeS:'HCl لعينة الزيت (مل)',ffa:'أحماض دهنية حرة (كأوليك)',
 avHint:'للمقارنة: الحد الأقصى للزيت المكرر الجديد هو 0.6 حسب Codex. لا تضف قاعدة إضافية لهذا الرقم إذا استخدمت رقم تصبن مقاساً لنفس الزيت، لأنه يشملها.',svNote:'انقل النتيجة إلى خانة "رقم التصبن المقاس" في الأعلى.',bad:'راجع القراءات',
@@ -99,8 +99,8 @@ safeT:'Before you start',safe:'Sodium hydroxide causes severe burns. Wear goggle
 oils:'Oils',svHint:'Weigh the oil after filtering and drying. If you have measured the saponification value of your oil, enter it: it beats the general range.',oil:'Oil',mass:'Weight (g)',sv:'Measured SV',opt:'optional',add:'Add another oil',del:'Remove this oil',
 base:'Base',purity:'Base purity %',superfat:'Superfat %',conc:'Lye concentration %',setHint:'NaOH makes hard soap and KOH makes soft soap. Purity is on the label. Superfat is the share of oil left unreacted so that no free base remains.',
 weigh:'Weigh out',water:'Water',total:'Batch weight',g:'g',range:'Expected superfat',mean:'Saponification value used',
-w0:'Risk of excess base: if your oil sits at the bottom of its range, free base will stay in the soap. Raise the superfat or measure the saponification value.',w1:'Thin safety margin. We suggest 5% or more for used oil unless you have measured the saponification value.',
-err:'Fill in the numbers within limits: weight above zero, SV 100 to 300, purity 50 to 100, superfat 0 to 30, concentration 15 to 45.',first:'Start with a small batch, and test the soap before using it.',
+w0:'No safety margin: any weighing error or change in the oil leaves free base in the soap. Raise the superfat.',w1:'Thin safety margin. We suggest 5% or more for used oil unless you have measured the saponification value.',
+err:'Fill in the numbers within limits: weight above zero, SV 100 to 300, purity 80 to 100, superfat 0 to 30, concentration 15 to 40.',first:'Start with a small batch, and test the soap before using it.',
 labT:'Lab measurements',labP:'The type of oil does not tell you its acidity, because acidity rises with repeated frying. It has to be titrated. The numbers shown are examples: replace them with your readings.',avT:'Acid value',svT:'Saponification value',
 sampleMass:'Sample (g)',volumeA:'Alkali used (mL)',blankA:'Blank (mL)',normality:'Normality (N)',blankS:'HCl for blank (mL)',volumeS:'HCl for sample (mL)',ffa:'free fatty acids (as oleic)',
 avHint:'For comparison, Codex allows up to 0.6 in fresh refined oil. Do not add extra base for this number if you use a saponification value measured on the same oil: it is already included.',svNote:'Copy the result into "Measured SV" above.',bad:'Check the readings',
@@ -122,8 +122,8 @@ function calc(){save();const t=T[S.lang],out=$('out');
     const r=WOH.batch({parts,base:S.base,purity:n(S.purity),superfat:n(S.superfat),lyeConcentration:n(S.lyeConcentration)});
     const row=(a,b)=>el('div',{className:'row'},el('span',{textContent:a}),val(b)),lo=r.lowSuperfat,hi=r.highSuperfat;
     const rng=hi-lo<.05?f(lo)+'%':f(lo)+'% … '+f(hi)+'%';
-    out.replaceChildren(el('div',{},t.weigh+' '+S.base),el('div',{className:'big'},el('span',{className:'num',textContent:f(r.baseToWeigh)}),' '+t.g),row(t.water,f(r.water)+' g'),row(t.total,f(r.total)+' g'),row(t.range,rng),row(t.mean,f(r.meanSV)));
-    if(lo<0)out.append(el('div',{className:'warn',textContent:t.w0}));else if(lo<2)out.append(el('div',{className:'warn',textContent:t.w1}));
+    out.replaceChildren(el('div',{},t.weigh+' '+S.base),el('div',{className:'big'},el('span',{className:'num',textContent:f(r.baseToWeigh)}),' '+t.g),row(t.water,f(r.water)+' g'),row(t.total,f(r.total)+' g'),row(t.range,rng),row(t.mean,f(r.doseSV)));
+    if(lo<2)out.append(el('div',{className:'warn',textContent:t.w0}));else if(lo<4.95&&S.oils.some(o=>!String(o.sv).trim()))out.append(el('div',{className:'warn',textContent:t.w1}));
     out.append(el('p',{className:'hint',textContent:t.first}));
   }catch{out.replaceChildren(el('p',{textContent:t.err}))}
   const N=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,n(v)]));
