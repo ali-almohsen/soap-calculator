@@ -12,8 +12,8 @@ Pick the oil, enter its weight, and get the sodium or potassium hydroxide and th
 
 ## What it does
 
-- 12 oils, alone or mixed, with saponification ranges from Codex Alimentarius
-- Shows the superfat you can expect at both ends of the range, and warns when free base may stay in the soap
+- 14 oils, alone or mixed, and a cautious choice when you do not know the oil, with saponification ranges from Codex Alimentarius
+- Doses on the lowest value of the range, so an oil inside it never gets too much base, and shows the superfat at both ends
 - Takes a saponification value you measured yourself, which is better than any table
 - Turns titration readings into acid value, free fatty acids and saponification value
 
@@ -26,7 +26,7 @@ No dependencies. Works in the browser and in Node.
 ```js
 const { batch } = require('./src/soap-calc.js');
 batch({ parts: [{ mass: 1000, svMin: 191, svMax: 191 }], base: 'NaOH', purity: 98, superfat: 5, lyeConcentration: 30 });
-// baseToWeigh: 131.99 g, water: 307.98 g
+// baseToWeigh: 131.99 g, water: 299.18 g
 ```
 
 `npm test` runs the tests. The expected values were worked out by hand. The equations are in [docs/chemistry.md](docs/chemistry.md) and the sources in [docs/sources.md](docs/sources.md).
@@ -53,8 +53,8 @@ Code: MIT. Text and images: CC BY 4.0. The cover illustration was generated with
 
 حاسبة تعطيك كمية القاعدة والماء لصنع صابون تنظيف من زيت القلي المستعمل، بالعربية والإنكليزية. **[افتح الحاسبة](https://ali-almohsen.github.io/soap-calculator/)**
 
-- 12 نوعاً من الزيوت، منفردة أو مخلوطة
-- تنبيه إذا كان هناك خطر بقاء قاعدة حرة في الصابون
+- 14 نوعاً من الزيوت، منفردة أو مخلوطة، وخيار حذر إذا كنت لا تعرف نوع الزيت
+- الجرعة محسوبة على أدنى قيمة في المدى حتى لا تزيد القاعدة
 - حساب رقم الحموضة ورقم التصبن من قراءات المعايرة
 
 **هيدروكسيد الصوديوم يسبب حروقاً شديدة.** البس نظارة وقفازات، وأضف القاعدة إلى الماء ببطء ولا تعكس. الصابون للتنظيف وليس للوجه أو الجسم.

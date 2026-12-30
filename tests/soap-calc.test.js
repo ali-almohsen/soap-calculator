@@ -8,8 +8,8 @@ test('NaOH dose for sunflower oil, worked by hand', () => {
   // 1000 g x 191/1000 x 39.997/56.106 = 136.16 g; x 0.95 = 129.35 g; / 0.98 = 131.99 g
   const r = S.batch({ parts: [{ mass: 1000, svMin: 191, svMax: 191 }], purity: 98, superfat: 5, lyeConcentration: 30 });
   near(r.baseToWeigh, 131.99, 0.02);
-  near(r.water, 307.98, 0.05);
-  near(r.total, 1439.97, 0.1);
+  near(r.water, 299.18, 0.05); // 129.35 / 0.30 = 431.17 g of lye, less 131.99 g
+  near(r.total, 1431.17, 0.1);
   near(r.lowSuperfat, 5, 1e-9);
 });
 test('one mole of triolein needs three moles of base', () => {
@@ -22,10 +22,21 @@ test('a mix is the sum of its oils', () => {
   const sum = S.batch({ parts: [a] }).baseToWeigh + S.batch({ parts: [b] }).baseToWeigh;
   near(S.batch({ parts: [a, b] }).baseToWeigh, sum, 1e-9);
 });
-test('a wide range with no superfat is flagged as excess base', () => {
-  const p = [{ mass: 1000, svMin: 190, svMax: 209 }];
-  assert.ok(S.batch({ parts: p, superfat: 0 }).lowSuperfat < 0);
-  assert.ok(S.batch({ parts: p, superfat: 8 }).lowSuperfat > 0);
+test('a range is dosed on its lowest value', () => {
+  // palm 190-209: 1000 x 0.190 x 39.997/56.106 = 135.45 g; x 0.95 = 128.67 g; / 0.98 = 131.30 g
+  const r = S.batch({ parts: [{ mass: 1000, svMin: 190, svMax: 209 }] });
+  near(r.baseToWeigh, 131.30, 0.02);
+  near(r.lowSuperfat, 5, 1e-9);
+  near(r.highSuperfat, 13.64, 0.01); // 1 - 0.95 x 190/209
+});
+test('no listed oil can get excess base at the lowest superfat', () => {
+  for (const o of OILS) assert.ok(S.batch({ parts: [{ mass: 100, svMin: o.sv[0], svMax: o.sv[1] }], superfat: 0 }).lowSuperfat >= -1e-9, o.id);
+});
+test('90% KOH still gives 30% pure base in the lye', () => {
+  const r = S.batch({ parts: [{ mass: 1000, svMin: 190, svMax: 190 }], base: 'KOH', purity: 90 });
+  // 190 x 0.95 = 180.5 g pure; / 0.9 = 200.56 g; 180.5 / 0.3 = 601.67 g of lye
+  near(r.baseToWeigh, 200.56, 0.01);
+  near(r.water, 401.11, 0.01);
 });
 test('acid value and FFA from titration', () => {
   const r = S.acidValue({ sampleMass: 10, volume: 3.6, blank: 0.1, normality: 0.1 });
