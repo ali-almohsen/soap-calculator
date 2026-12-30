@@ -4,6 +4,8 @@
 
 **[Open the calculator](https://ali-almohsen.github.io/soap-calculator/)** · [بالعربية](#بالعربية)
 
+[![tests](https://github.com/ali-almohsen/soap-calculator/actions/workflows/test.yml/badge.svg)](https://github.com/ali-almohsen/soap-calculator/actions/workflows/test.yml)
+
 Pick the oil, enter its weight, and get the sodium or potassium hydroxide and the water to weigh. In Arabic and English, on a phone or a computer.
 
 ![Used frying oil flowing from a pan through a funnel and becoming soap bars](assets/cover.png)
@@ -33,13 +35,13 @@ batch({ parts: [{ mass: 1000, svMin: 191, svMax: 191 }], base: 'NaOH', purity: 9
 
 Nothing you type leaves your device. The page loads only its font from Google Fonts.
 
+## Status
+
+Version 1.0. The calculation is tested against values worked out by hand. No batch of soap has been made from this version's numbers yet, and new lab work is on hold for now. See the [roadmap](ROADMAP.md) and the [changelog](CHANGELOG.md).
+
 ## Help wanted
 
-- Saponification and acid values measured on used frying oil
-- Data on the oils sold in Iraq
-- A review of the chemistry, the safety page, or the Arabic
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+The [roadmap](ROADMAP.md) lists good first contributions. Safety problems come first: [open an issue](https://github.com/ali-almohsen/soap-calculator/issues/new/choose), in Arabic or English. Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request.
 
 ## Who is behind it
 

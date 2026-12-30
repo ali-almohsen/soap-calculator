@@ -1,0 +1,10 @@
+name: Safety problem / مشكلة سلامة
+description: A dose, a warning or an instruction that could hurt someone
+title: "Safety: "
+labels: [safety]
+body:
+  - type: textarea
+    attributes: { label: "What is dangerous, and where? / ما الخطر وأين؟" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Inputs and result, if it is the calculator / المدخلات والنتيجة" }

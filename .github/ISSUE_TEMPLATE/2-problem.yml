@@ -1,0 +1,9 @@
+name: Problem in the calculator or text / مشكلة في الحاسبة أو النص
+description: Wrong result, broken page, translation mistake
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happened, and what did you expect? / ماذا حدث وماذا توقعت؟" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Phone or computer, and browser / الجهاز والمتصفح" }

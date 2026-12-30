@@ -1,0 +1,13 @@
+name: Oil data / بيانات زيت
+description: A measured value or a published range
+labels: [oil-data]
+body:
+  - type: input
+    attributes: { label: "Oil, new or used, and how it was used / الزيت، جديد أم مستعمل، وكيف استُعمل" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Value and unit / القيمة والوحدة" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "How it was measured, or the source / طريقة القياس أو المصدر" }
+    validations: { required: true }
