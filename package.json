@@ -1,0 +1,12 @@
+{
+  "name": "soap-calculator",
+  "version": "0.1.0",
+  "description": "Soap calculator for used frying oil, in Arabic and English",
+  "license": "MIT",
+  "author": "Ali Abbas Al Mohsen",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": "github:ali-almohsen/soap-calculator",
+  "homepage": "https://ali-almohsen.github.io/soap-calculator/"
+}

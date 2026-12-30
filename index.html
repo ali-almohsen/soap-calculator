@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>W.O.H soap calculator</title>
+<meta name="claude:search" content="Soap calculator for used frying oil, in Arabic and English. Choose the oils and weights and it gives the sodium or potassium hydroxide and water to weigh. It also turns titration readings into acid value and saponification value. Yellow page with a frying pan turning into soap bars.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--sun:#f7cf57;--ink:#0a3b30;--rose:#b3063f;--teal:#0f6e61;--paper:#fffaf0;--line:#0a3b3040}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip;color-scheme:light}
+h1,h2,h3{line-height:1.25;margin:0}h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px}
+p{margin:0;max-width:66ch}.in{max-width:1200px;margin:auto;padding-inline:20px}
+button,input,select{font:inherit;font-size:16px;color:inherit;min-height:46px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;padding:6px 12px;width:100%}
+button{cursor:pointer;font-weight:600;width:auto}:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600}label input,label select{margin-top:4px;font-weight:400}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun)}header .in{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;padding-block:22px}
+header img{width:100%;height:auto;display:block}.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%}header .bar img{width:min(290px,62%);order:0}header .t{display:grid;gap:16px;justify-items:start}
+@media(max-width:760px){header .in{grid-template-columns:1fr;gap:12px}header .in>img{order:-1}}
+</style>
+<header><div class="in">
+  <div class="t">
+    <div class="bar"><img src="assets/logo-horizontal.png" width="1600" height="647" alt="W.O.H, Waste Oil Hospital, مستشفى الزيوت الهالكة"><button id="lang" type="button">English</button></div>
+    <h1 data-t="title"></h1><p data-t="lead"></p>
+  </div>
+  <img src="assets/cover.png" width="1280" height="720" alt="">
+</div></header>
+
+<style>
+.safe{background:var(--rose);color:#fff}.safe .in{padding-block:18px;display:grid;gap:6px}.safe p{max-width:90ch}.safe a{color:#fff}
+.calc{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;padding-block:36px;align-items:start}
+.form{display:grid;gap:18px}.oil{display:grid;grid-template-columns:1.5fr 1fr 1fr 46px;gap:10px;align-items:end;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.oil button{padding:0;width:46px}.set{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.out{background:var(--ink);color:#fff;border-radius:18px;padding:24px;display:grid;gap:14px;position:sticky;top:16px}
+.big{font-size:clamp(38px,5vw,56px);font-weight:800;line-height:1.1;color:var(--sun)}
+.row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff40;padding-top:10px}.row b{white-space:nowrap}
+.warn{background:#fff;color:var(--rose);border-radius:10px;padding:10px 14px;font-weight:600}.hint{font-size:14px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.out{position:static}}
+@media(max-width:520px){.oil{grid-template-columns:1fr 1fr 46px}.oil label:first-child{grid-column:1/-1}}
+</style>
+<section class="safe"><div class="in"><h3 data-t="safeT"></h3><p data-t="safe"></p></div></section>
+<main class="in calc">
+  <div class="form">
+    <h2 data-t="oils"></h2><p class="hint" data-t="svHint"></p>
+    <div id="oils" class="form"></div>
+    <div><button id="add" type="button" data-t="add"></button></div>
+    <div class="set">
+      <label><span data-t="base"></span><select id="base"><option value="NaOH">NaOH</option><option value="KOH">KOH</option></select></label>
+      <label><span data-t="purity"></span><input id="purity" type="number" inputmode="decimal" min="50" max="100" step="0.1"></label>
+      <label><span data-t="superfat"></span><input id="superfat" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+      <label><span data-t="conc"></span><input id="lyeConcentration" type="number" inputmode="decimal" min="15" max="45" step="1"></label>
+    </div>
+    <p class="hint" data-t="setHint"></p>
+  </div>
+  <div class="out" id="out" aria-live="polite"></div>
+</main>
+
+<style>
+.lab{background:var(--sun)}.lab .in{padding-block:36px;display:grid;gap:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two>div{display:grid;gap:14px;align-content:start}.res{font-weight:800;font-size:22px}
+footer{padding-block:28px}footer .in{display:grid;gap:8px;font-size:14px}footer a{color:var(--teal)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="lab"><div class="in">
+  <h2 data-t="labT"></h2><p data-t="labP"></p>
+  <div class="two">
+    <div><h3 data-t="avT"></h3><div class="set" id="av"></div><p class="res" id="avOut"></p><p class="hint" data-t="avHint"></p></div>
+    <div><h3 data-t="svT"></h3><div class="set" id="sv"></div><p class="res" id="svOut"></p><p class="hint" data-t="svNote"></p></div>
+  </div>
+</div></section>
+<footer><div class="in"><p data-t="src"></p><p data-t="by"></p></div></footer>
+
+<script src="src/oils.js"></script>
+<script src="src/soap-calc.js"></script>
+<script>
+{
+const T={
+ar:{title:'حاسبة الصابون من زيت القلي المستعمل',lead:'اختر نوع الزيت واكتب وزنه، وتحصل على كمية القاعدة والماء. وإذا عندك مختبر، احسب حموضة الزيت من المعايرة.',
+safeT:'قبل أن تبدأ',safe:'هيدروكسيد الصوديوم يسبب حروقاً شديدة. البس نظارة وقفازات طويلة ومريلة، وأبعد الأطفال، واعمل في مكان مهوّى. أضف القاعدة إلى الماء ببطء، ولا تصب الماء على القاعدة أبداً. لا تستخدم أوعية الألمنيوم. عند ملامسة الجلد أو العين اغسل بالماء الجاري فوراً (15 دقيقة على الأقل للجلد و30 للعين) واطلب المساعدة الطبية.',
+oils:'الزيوت',svHint:'وزن الزيت بعد التصفية والتجفيف. إذا قست رقم التصبن لزيتك فاكتبه، فهو أدق من القيمة العامة.',oil:'نوع الزيت',mass:'الوزن (غرام)',sv:'رقم التصبن المقاس',opt:'اختياري',add:'أضف زيتاً آخر',del:'احذف هذا الزيت',
+base:'القاعدة',purity:'نقاوة القاعدة %',superfat:'زيت فائض %',conc:'تركيز محلول القاعدة %',setHint:'NaOH يعطي صابوناً صلباً وKOH يعطي صابوناً ليناً. النقاوة مكتوبة على العبوة. الزيت الفائض هو نسبة من الزيت تُترك بلا تفاعل حتى لا تبقى قاعدة حرة.',
+weigh:'اوزن من',water:'ماء',total:'وزن الخلطة',g:'غرام',range:'الزيت الفائض المتوقع',mean:'رقم التصبن المستخدم',
+w0:'خطر قاعدة زائدة: إذا كان زيتك في أدنى المدى فستبقى قاعدة حرة في الصابون. ارفع نسبة الزيت الفائض أو قِس رقم التصبن.',w1:'هامش الأمان ضيق. نقترح 5% أو أكثر للزيت المستعمل ما لم تقس رقم التصبن.',
+err:'أكمل الأرقام ضمن الحدود: الوزن أكبر من صفر، رقم التصبن 100 إلى 300، النقاوة 50 إلى 100، الزيت الفائض 0 إلى 30، التركيز 15 إلى 45.',first:'جرّب أولاً خلطة صغيرة، ولا تستخدم الصابون قبل فحصه.',
+labT:'قياسات المختبر',labP:'حموضة الزيت لا تُعرف من نوعه، لأنها ترتفع مع تكرار القلي. لذلك تُقاس بالمعايرة. الأرقام الظاهرة أمثلة، فاستبدلها بقراءاتك.',avT:'رقم الحموضة',svT:'رقم التصبن',
+sampleMass:'وزن العينة (غرام)',volumeA:'حجم القاعدة (مل)',blankA:'العينة الفارغة (مل)',normality:'العيارية (N)',blankS:'HCl للعينة الفارغة (مل)',volumeS:'HCl لعينة الزيت (مل)',ffa:'أحماض دهنية حرة (كأوليك)',
+avHint:'للمقارنة: الحد الأقصى للزيت المكرر الجديد هو 0.6 حسب Codex. لا تضف قاعدة إضافية لهذا الرقم إذا استخدمت رقم تصبن مقاساً لنفس الزيت، لأنه يشملها.',svNote:'انقل النتيجة إلى خانة "رقم التصبن المقاس" في الأعلى.',bad:'راجع القراءات',
+src:'مدى أرقام التصبن من معايير Codex Alimentarius: CXS 210-1999 للزيوت النباتية وCXS 33-1981 لزيت الزيتون. الحساب تقدير ولا يغني عن فحص الصابون الناتج.',by:'W.O.H (Waste Oil Hospital)، مشروع مفتوح المصدر. المؤسس: علي عباس المحسن، المثنى، العراق.'},
+en:{title:'Soap calculator for used frying oil',lead:'Pick the oil, enter its weight, and get the base and water to weigh. With a lab, work out the acidity of your oil from a titration.',
+safeT:'Before you start',safe:'Sodium hydroxide causes severe burns. Wear goggles, long gloves and an apron, keep children away and work with good ventilation. Add the base slowly to the water; never pour water onto the base. Do not use aluminium containers. If it touches skin or eyes, rinse with running water at once (at least 15 minutes for skin, 30 for eyes) and get medical help.',
+oils:'Oils',svHint:'Weigh the oil after filtering and drying. If you have measured the saponification value of your oil, enter it: it beats the general range.',oil:'Oil',mass:'Weight (g)',sv:'Measured SV',opt:'optional',add:'Add another oil',del:'Remove this oil',
+base:'Base',purity:'Base purity %',superfat:'Superfat %',conc:'Lye concentration %',setHint:'NaOH makes hard soap and KOH makes soft soap. Purity is on the label. Superfat is the share of oil left unreacted so that no free base remains.',
+weigh:'Weigh out',water:'Water',total:'Batch weight',g:'g',range:'Expected superfat',mean:'Saponification value used',
+w0:'Risk of excess base: if your oil sits at the bottom of its range, free base will stay in the soap. Raise the superfat or measure the saponification value.',w1:'Thin safety margin. We suggest 5% or more for used oil unless you have measured the saponification value.',
+err:'Fill in the numbers within limits: weight above zero, SV 100 to 300, purity 50 to 100, superfat 0 to 30, concentration 15 to 45.',first:'Start with a small batch, and test the soap before using it.',
+labT:'Lab measurements',labP:'The type of oil does not tell you its acidity, because acidity rises with repeated frying. It has to be titrated. The numbers shown are examples: replace them with your readings.',avT:'Acid value',svT:'Saponification value',
+sampleMass:'Sample (g)',volumeA:'Alkali used (mL)',blankA:'Blank (mL)',normality:'Normality (N)',blankS:'HCl for blank (mL)',volumeS:'HCl for sample (mL)',ffa:'free fatty acids (as oleic)',
+avHint:'For comparison, Codex allows up to 0.6 in fresh refined oil. Do not add extra base for this number if you use a saponification value measured on the same oil: it is already included.',svNote:'Copy the result into "Measured SV" above.',bad:'Check the readings',
+src:'Saponification ranges come from Codex Alimentarius: CXS 210-1999 for named vegetable oils and CXS 33-1981 for olive oil. The result is an estimate and does not replace testing the finished soap.',by:'W.O.H (Waste Oil Hospital), an open source project. Founder: Ali Abbas Al Mohsen, Al-Muthanna, Iraq.'}};
+const $=i=>document.getElementById(i),K='woh-calc-1';
+let S={lang:'ar',base:'NaOH',purity:'98',superfat:'5',lyeConcentration:'30',oils:[{id:'sunflower',mass:'1000',sv:''}],av:{sampleMass:'10',volume:'3.6',blank:'0.1',normality:'0.1'},sv:{sampleMass:'2',blank:'25',volume:'11.2',normality:'0.5'}};
+const n=v=>String(v).trim()===''?NaN:Number(v),f=(v,d=1)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c);return e};
+const field=(t,i)=>el('label',{},t,i),val=s=>el('b',{className:'num',textContent:s});
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch{}}
+function drawOils(){const t=T[S.lang];$('oils').replaceChildren(...S.oils.map((o,i)=>{
+  const s=el('select',{id:'oil'+i,onchange:e=>{o.id=e.target.value;calc()}},...WOH_OILS.map(x=>el('option',{value:x.id,textContent:x[S.lang]+' ('+x.sv.join('–')+')'})));s.value=o.id;
+  const inp=(k,p)=>el('input',{id:k+i,type:'number',inputMode:'decimal',min:0,step:'any',value:o[k],placeholder:p||'',oninput:e=>{o[k]=e.target.value;calc()}});
+  return el('div',{className:'oil'},field(t.oil,s),field(t.mass,inp('mass')),field(t.sv,inp('sv',t.opt)),el('button',{type:'button','aria-label':t.del,title:t.del,textContent:'×',disabled:S.oils.length<2,onclick:()=>{S.oils.splice(i,1);drawOils();calc()}}))}))}
+function drawLab(){const t=T[S.lang];for(const [k,names] of [['av',{sampleMass:'sampleMass',volume:'volumeA',blank:'blankA',normality:'normality'}],['sv',{sampleMass:'sampleMass',blank:'blankS',volume:'volumeS',normality:'normality'}]])
+  $(k).replaceChildren(...Object.entries(names).map(([p,l])=>field(t[l],el('input',{id:k+p,type:'number',inputMode:'decimal',min:0,step:'any',value:S[k][p],oninput:e=>{S[k][p]=e.target.value;calc()}}))))}
+function calc(){save();const t=T[S.lang],out=$('out');
+  try{const parts=S.oils.map(o=>{const r=WOH_OILS.find(x=>x.id===o.id).sv,m=String(o.sv).trim()?n(o.sv):null;return{mass:n(o.mass),svMin:m??r[0],svMax:m??r[1]}});
+    const r=WOH.batch({parts,base:S.base,purity:n(S.purity),superfat:n(S.superfat),lyeConcentration:n(S.lyeConcentration)});
+    const row=(a,b)=>el('div',{className:'row'},el('span',{textContent:a}),val(b)),lo=r.lowSuperfat,hi=r.highSuperfat;
+    const rng=hi-lo<.05?f(lo)+'%':f(lo)+'% … '+f(hi)+'%';
+    out.replaceChildren(el('div',{},t.weigh+' '+S.base),el('div',{className:'big'},el('span',{className:'num',textContent:f(r.baseToWeigh)}),' '+t.g),row(t.water,f(r.water)+' g'),row(t.total,f(r.total)+' g'),row(t.range,rng),row(t.mean,f(r.meanSV)));
+    if(lo<0)out.append(el('div',{className:'warn',textContent:t.w0}));else if(lo<2)out.append(el('div',{className:'warn',textContent:t.w1}));
+    out.append(el('p',{className:'hint',textContent:t.first}));
+  }catch{out.replaceChildren(el('p',{textContent:t.err}))}
+  const N=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,n(v)]));
+  try{const a=WOH.acidValue(N(S.av));$('avOut').replaceChildren(val(f(a.acidValue,2)+' mg KOH/g'),el('br'),val(f(a.ffaPercent,2)+'%'),' '+t.ffa)}catch{$('avOut').textContent=t.bad}
+  try{$('svOut').replaceChildren(val(f(WOH.saponificationValue(N(S.sv)),1)+' mg KOH/g'))}catch{$('svOut').textContent=t.bad}}
+function all(){const t=T[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);$('lang').textContent=S.lang==='ar'?'English':'العربية';
+  for(const k of['base','purity','superfat','lyeConcentration'])$(k).value=S[k];drawOils();drawLab();calc()}
+for(const k of['base','purity','superfat','lyeConcentration'])$(k).addEventListener('input',e=>{S[k]=e.target.value;if(k==='base'){S.purity=S.base==='KOH'?'90':'98';$('purity').value=S.purity}calc()});
+$('lang').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';all()};
+$('add').onclick=()=>{S.oils.push({id:'palm_olein',mass:'500',sv:''});drawOils();calc();$('mass'+(S.oils.length-1)).focus()};
+const start=d=>{try{d=d?.oils?d:JSON.parse(localStorage.getItem(K))}catch{d=null}if(d?.oils?.length&&d.oils.every(o=>WOH_OILS.some(x=>x.id===o.id)))S={...S,...d};all()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
